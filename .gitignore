@@ -15,8 +15,9 @@ gen/
 out/
 release/
 
-# Gradle files
+# Gradle and Kotlin build files
 .gradle/
+.kotlin/
 build/
 
 # Local configuration file (sdk path, etc)
@@ -66,6 +67,6 @@ docs/literature/*
 !.claude/skills/stilme-*/
 CLAUDE.local.md
 
-# Python bytecode (tools/ scripts)
+# Python bytecode
 __pycache__/
 *.pyc

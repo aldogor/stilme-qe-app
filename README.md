@@ -63,11 +63,22 @@ The app was designed with privacy as a core principle:
 
 | Feature | Implementation |
 |---------|----------------|
-| **Encryption** | AES-256-GCM for the stored usage data and the study state |
-| **Anonymity** | 16-character random alphanumeric IDs |
-| **No PII** | Never collects name, email, phone, or device ID |
+| **Anonymity** | Study ID is a random 16-character alphanumeric string |
+| **No PII** | Never collects name, email, phone, or device identifiers (Android ID, IMEI, etc.) |
+| **No location or content** | Never accesses or stores location data or message content |
 | **Secure transmission** | HTTPS-only communication with REDCap |
 | **Data minimization** | Only collects what's necessary for research |
+| **Encryption** | AES-256-GCM for the study ID, the stored usage data and the study state |
+
+Where each kind of data is kept on the phone:
+
+| Data Type | Storage Method | Encryption |
+|-----------|----------------|------------|
+| Study ID | EncryptedSharedPreferences | AES-256-GCM |
+| Usage data | EncryptedSharedPreferences | AES-256-GCM |
+| Study state | EncryptedSharedPreferences | AES-256-GCM |
+| Questionnaire responses | Memory only (until submit) | N/A |
+| Offline queue | Room database in the app's private storage, until sent | Not encrypted by the app |
 
 ### Usage Monitoring
 
@@ -194,16 +205,18 @@ app/src/main/java/com/aldogor/stilme_qe_app/
 
 ### For Research Participants
 
-1. **Install** the MIND TIME app from the provided link (Android 10+)
-2. **Complete onboarding**:
-   - Read and accept the informed consent form
-   - Grant usage statistics and notification permissions
-   - Complete the baseline questionnaire (~8-10 minutes)
-3. **Follow your group's instructions**:
+During the study, each participant:
+
+1. **Installed** the MIND TIME app from the link provided (Android 10+)
+2. **Completed onboarding**:
+   - Read and accepted the informed consent form
+   - Granted the usage statistics and notification permissions
+   - Completed the baseline questionnaire (~8-10 minutes)
+3. **Followed the group's instructions**:
    - **Group 2**: Set up Screen Time Limits (30 minutes on each app) as shown in the app
    - **Group 1 & 3**: No setup required
-4. **Complete monthly questionnaires** when notified (~5 minutes each)
-5. **Keep the app installed** for the full 4 months of the study
+4. **Completed the monthly questionnaires** when notified (~5 minutes each)
+5. **Kept the app installed** for the 4 months of the study
 
 ### For Developers
 
@@ -270,13 +283,7 @@ The first boot of a fresh image can outlast the wait of `emulator start`: `adb s
 
 ### Working in this repository with Claude
 
-The repository carries its Claude Code configuration in `.claude/settings.json` and its conventions in `CLAUDE.md`.
-
-1. Install git and the GitHub CLI (on Windows `winget install Git.Git` and `winget install GitHub.cli`; on macOS `brew install git gh`) and sign in with `gh auth login`.
-2. Clone the repository, open Claude Code in it and accept the trust prompt: it registers the `aldogor-claude-plugins` marketplace and installs the plugins the project uses (aldogor-core, security-guidance).
-3. The conventions (git practice, language, journal, citations, data rules) are in `CLAUDE.md`, which Claude reads at the start of every session. In a fresh clone of the project's internal repository, Claude notices that the local data and packages are missing and offers to guide the setup step by step.
-
-Each person's Claude creates a branch for each piece of work and opens a pull request, and the repository owner merges it. GitHub Free does not enforce reviews on a private repository, so the rule rests on `CLAUDE.md`.
+`CLAUDE.md` and `app/CLAUDE.md` describe the code and its rules for Claude Code, and `.claude/skills/` holds two procedures, one for questionnaire changes and one for the debug tools.
 
 ---
 
@@ -315,28 +322,6 @@ After completing onboarding, the main screen displays:
 - **More Info Link**: External link to study website
 - **Contact Section**: Research team email for questions
 - **Withdrawal Option**: Ability to leave the study (with confirmation)
-
----
-
-## Security & Privacy
-
-### Data Protection
-
-| Data Type | Storage Method | Encryption |
-|-----------|----------------|------------|
-| Study ID | EncryptedSharedPreferences | AES-256-GCM |
-| Usage data | EncryptedSharedPreferences | AES-256-GCM |
-| Study state | EncryptedSharedPreferences | AES-256-GCM |
-| Questionnaire responses | Memory only (until submit) | N/A |
-| Offline queue | Room database in the app's private storage, until sent | Not encrypted by the app |
-
-### Anonymity Guarantees
-
-- **No personally identifiable information** is ever collected
-- Study ID is a **random 16-character alphanumeric** string
-- **No device identifiers** (Android ID, IMEI, etc.)
-- **No location data** is accessed or stored
-- **No message content** is ever accessed
 
 ---
 
