@@ -343,4 +343,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 |---------|---------|
 | Research questions | progettoscreentime.dsspp@unito.it |
 | Bug reports | [GitHub Issues](https://github.com/aldogor/stilme-qe-app/issues) |
+| Contributions | Welcome as [GitHub Issues](https://github.com/aldogor/stilme-qe-app/issues), including proposed fixes. This repository is published from the project's private working repository, where changes are made, so it does not take pull requests; an accepted fix appears here with the next update. |
 | Institution | University of Turin, Department of Public Health Sciences and Pediatrics |
